@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="terminal-nav">
+    <div class="terminal-logo">
+      <div class="logo terminal-prompt"><a href="{{ '/' | relative_url }}" class="no-style">{{ site.author.handle }}</a></div>
+    </div>
+    <nav class="terminal-menu" aria-label="Main">
+      <ul>
+        <li><a class="menu-item{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">~/home</a></li>
+        <li><a class="menu-item{% if page.url contains '/posts' %} active{% endif %}" href="{{ '/posts/' | relative_url }}">posts</a></li>
+        <li><a class="menu-item{% if page.url contains '/about' %} active{% endif %}" href="{{ '/about/' | relative_url }}">about</a></li>
+        <li><a class="menu-item" href="{{ '/feed.xml' | relative_url }}">rss</a></li>
+        <li><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between dark and light theme" title="Switch theme">[<span class="theme-icon">dark</span>]</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>

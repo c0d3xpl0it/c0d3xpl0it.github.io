@@ -1,0 +1,2 @@
+{%- assign uploaded = site.static_files | where_exp: "f", "f.path contains '/assets/img/profile.'" | first -%}
+{%- if uploaded -%}{{ uploaded.path | relative_url }}{%- else -%}{{ site.author.photo | relative_url }}{%- endif -%}

@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <hr>
+  <p class="footer-line">
+    <span class="ps1">$</span> echo "&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}"
+  </p>
+  <p class="footer-links">
+    {% for link in site.author.links %}<a href="{{ link.url }}" rel="me noopener">{{ link.name }}</a> &middot; {% endfor %}<a href="{{ '/feed.xml' | relative_url }}">rss</a>
+    <span class="footer-built">&middot; built with jekyll + terminal.css</span>
+  </p>
+</footer>
