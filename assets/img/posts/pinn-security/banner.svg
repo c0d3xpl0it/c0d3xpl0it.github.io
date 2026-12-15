@@ -69,9 +69,6 @@
     </linearGradient>
   </defs>
 
-  <!-- white page behind the torn paper -->
-  <rect width="1600" height="1000" fill="#ffffff"/>
-
   <g mask="url(#paperMask)">
     <!-- paper base -->
     <rect width="1600" height="1000" fill="#f4efe4"/>
