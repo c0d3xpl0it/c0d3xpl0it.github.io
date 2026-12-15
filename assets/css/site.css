@@ -2,21 +2,21 @@
 
 :root,
 [data-theme="dark"] {
-  --background-color: #0b0f14;
-  --font-color: #d7dee8;
-  --invert-font-color: #0b0f14;
+  --background-color: #000000;
+  --font-color: #e6e6e6;
+  --invert-font-color: #000000;
   --primary-color: #3ddc97;
-  --secondary-color: #7d8a9c;
-  --tertiary-color: #a3b1c2;
+  --secondary-color: #8a8f98;
+  --tertiary-color: #b4b8bf;
   --error-color: #ff6b81;
   --accent-2: #5ccfe6;
   --accent-3: #ffcc66;
-  --code-bg-color: #141a22;
-  --block-background-color: #10151c;
-  --surface: #10151c;
-  --border: #232c38;
-  --border-strong: #33404f;
-  --progress-bar-background: #33404f;
+  --code-bg-color: #141414;
+  --block-background-color: #0b0b0b;
+  --surface: #0b0b0b;
+  --border: #1f1f1f;
+  --border-strong: #2e2e2e;
+  --progress-bar-background: #2e2e2e;
   --progress-bar-fill: #3ddc97;
   --font-stack: "JetBrains Mono", Menlo, Monaco, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
   --mono-font-stack: var(--font-stack);
@@ -27,21 +27,21 @@
 }
 
 [data-theme="light"] {
-  --background-color: #fbfaf7;
-  --font-color: #1b1f24;
-  --invert-font-color: #fbfaf7;
+  --background-color: #ffffff;
+  --font-color: #111111;
+  --invert-font-color: #ffffff;
   --primary-color: #0a8a55;
-  --secondary-color: #66707c;
-  --tertiary-color: #3d4650;
+  --secondary-color: #666b73;
+  --tertiary-color: #3a3f45;
   --error-color: #c2185b;
   --accent-2: #0b7fa6;
   --accent-3: #b7791f;
-  --code-bg-color: #eef0eb;
-  --block-background-color: #f3f4ef;
-  --surface: #f3f4ef;
-  --border: #e2e4dd;
-  --border-strong: #c9ccc3;
-  --progress-bar-background: #c9ccc3;
+  --code-bg-color: #f2f2f2;
+  --block-background-color: #f7f7f7;
+  --surface: #f7f7f7;
+  --border: #e6e6e6;
+  --border-strong: #d0d0d0;
+  --progress-bar-background: #d0d0d0;
   --progress-bar-fill: #0a8a55;
 }
 
