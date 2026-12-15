@@ -2,7 +2,7 @@
 title: "Physics-Informed, Not Physics-Secure: Red Teaming Scientific AI Beyond Prompt Injection"
 date: 2026-12-15 21:00:00 +0400
 categories: [Security, AI Red Teaming]
-tags: [scientific-ai, pinn, neural-operators, digital-twins, adversarial-ml, red-teaming]
+tags: [sciml, scientific-ai, pinn, neural-operators, digital-twins, adversarial-ml, red-teaming]
 description: "How physics-informed neural networks, neural operators and digital twins can be badly wrong while every standard check passes, and how to red team and defend them."
 math: true
 image: /assets/img/posts/pinn-security/banner.webp
