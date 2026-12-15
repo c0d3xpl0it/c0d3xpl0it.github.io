@@ -14,6 +14,7 @@ layout: default
       <p class="about-role">{{ site.author.role }}</p>
       <ul class="about-links">
         {% for link in site.author.links %}<li><a href="{{ link.url }}" rel="me noopener">./{{ link.name }}</a></li>{% endfor %}
+        {% if site.author.linkedin %}<li><a href="{{ site.author.linkedin }}" rel="me noopener">./linkedin</a></li>{% endif %}
         <li><a href="{{ '/feed.xml' | relative_url }}">./rss</a></li>
       </ul>
     </aside>
