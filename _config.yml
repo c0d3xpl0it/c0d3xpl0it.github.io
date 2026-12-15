@@ -4,8 +4,8 @@
 # ---------------------------------------------------------------
 title: c0d3xpl0it
 description: >-
-  AI/ML security research by Pralhad Chaskar: red teaming machine learning
-  systems, from LLMs and agents to physics-informed and scientific AI.
+  Pralhad Chaskar (c0d3xpl0it): 14+ years in offensive security, now red teaming
+  and securing AI/ML systems, from LLMs and RAG to AI agents.
 url: "https://c0d3xpl0it.github.io"
 baseurl: ""
 timezone: Asia/Dubai
@@ -14,16 +14,16 @@ lang: en
 author:
   name: Pralhad Chaskar
   handle: c0d3xpl0it
-  role: AI/ML Security Researcher
-  tagline: Breaking and hardening machine learning systems, from LLMs and agents to physics-informed models.
+  role: Lead Security Architect @ ZySec AI
+  tagline: 14+ years of breaking systems. Now red teaming and securing AI, from LLMs and RAG to AI agents.
   # Your photo: upload a file named profile.jpg (or .png / .webp) to
   # assets/img/ and it is used automatically. Until then this is shown:
   photo: https://github.com/c0d3xpl0it.png
   focus:
-    - Adversarial machine learning and model red teaming
-    - Security of scientific AI, PINNs and digital twins
-    - LLM and AI agent security
-    - ML supply chain and pipeline integrity
+    - AI/LLM red teaming, prompt injection and guardrail bypass
+    - RAG, chatbot and AI agent / tool-abuse security
+    - Fuzzing AI-enabled applications
+    - Security architecture for enterprise and private AI
   links:
     - name: github
       url: https://github.com/c0d3xpl0it
