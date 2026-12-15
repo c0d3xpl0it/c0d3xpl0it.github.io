@@ -26,6 +26,8 @@ author:
     - RAG, chatbot and AI agent / tool-abuse security
     - Fuzzing AI-enabled applications
     - Security architecture for enterprise and private AI
+  # LinkedIn: shown on the About page only
+  linkedin: https://ae.linkedin.com/in/pralhadchaskar
   links:
     - name: github
       url: https://github.com/c0d3xpl0it
