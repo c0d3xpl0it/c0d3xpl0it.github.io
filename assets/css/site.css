@@ -266,6 +266,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .
 .about-links li::after { content: none !important; }
 .about-body > p:first-of-type { margin-top: 0; }
 .about-body h2 { font-size: 1rem; color: var(--tertiary-color); border-bottom: 0; margin-top: 2.2rem; }
+.about-body a[href*="nvd.nist.gov"] { white-space: nowrap; }
 
 /* 404 ------------------------------------------------------------------- */
 .error-line { color: var(--error-color); }
