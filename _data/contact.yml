@@ -1,0 +1,16 @@
+# Contact icons shown at the bottom of the sidebar.
+# Uncomment twitter/email after filling them in _config.yml.
+
+- type: github
+  icon: "fab fa-github"
+
+# - type: twitter
+#   icon: "fa-brands fa-x-twitter"
+
+# - type: email
+#   icon: "fas fa-envelope"
+#   noblank: true
+
+- type: rss
+  icon: "fas fa-rss"
+  noblank: true
