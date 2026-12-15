@@ -1,0 +1,48 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* Tables: wrap text inside cells and draw full borders */
+.content .table-wrapper > table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgb(127 127 127 / 35%);
+
+  th,
+  td {
+    white-space: normal;
+    overflow-wrap: break-word;
+    vertical-align: top;
+    border: 1px solid rgb(127 127 127 / 35%);
+    padding: 0.5rem 0.75rem;
+    line-height: 1.5;
+  }
+
+  thead th {
+    font-weight: 600;
+    background-color: rgb(127 127 127 / 10%);
+  }
+}
+
+/* Keep very narrow screens readable: cells still wrap, table scrolls only if it must */
+@media (max-width: 576px) {
+  .content .table-wrapper > table {
+    th,
+    td {
+      min-width: 7rem;
+      font-size: 90%;
+    }
+  }
+}
