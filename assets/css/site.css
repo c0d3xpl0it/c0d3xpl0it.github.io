@@ -166,6 +166,9 @@ h1, h2, h3, h4 { line-height: 1.3; letter-spacing: -0.01em; }
 .post-meta .sep { color: var(--border-strong); margin: 0 .3rem; }
 .post-banner { margin: 1.6rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: var(--surface); aspect-ratio: 3 / 1; }
 .post-banner canvas, .post-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.post-banner.is-illustration { aspect-ratio: auto; border: 0; border-radius: 0; background: transparent; margin: 1.2rem -1rem 1rem; }
+.post-banner.is-illustration img { height: auto; object-fit: contain; }
+.post-thumb img { object-position: 50% 45%; }
 .post-lede { font-style: italic; color: var(--tertiary-color); border-left: 3px solid var(--primary-color); padding-left: 1rem; }
 
 .toc { border: 1px dashed var(--border-strong); border-radius: 6px; padding: .6rem 1rem; margin: 1.4rem 0 2rem; }
