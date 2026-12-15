@@ -1,0 +1,38 @@
+---
+layout: default
+title: Posts
+permalink: /posts/
+---
+<section class="archive">
+  <h1 class="page-title"><span class="ps1">$</span> ls -lt ./posts</h1>
+  <p class="muted">{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %} on AI/ML security, red teaming and research notes.</p>
+
+  {% assign all_tags = "" | split: "" %}
+  {% for post in site.posts %}{% for tag in post.tags %}{% unless all_tags contains tag %}{% assign all_tags = all_tags | push: tag %}{% endunless %}{% endfor %}{% endfor %}
+  {% if all_tags.size > 0 %}
+  <div class="tag-filter" role="group" aria-label="Filter posts by tag">
+    <button type="button" class="tag active" data-tag="">#all</button>
+    {% assign sorted_tags = all_tags | sort %}
+    {% for tag in sorted_tags %}<button type="button" class="tag" data-tag="{{ tag | escape }}">#{{ tag }}</button>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for year in by_year %}
+  <div class="year-group">
+    <h2 class="year">{{ year.name }}</h2>
+    <ul class="ls-list">
+      {% for post in year.items %}
+      <li class="ls-row" data-tags="{{ post.tags | join: ' ' | escape }}">
+        <time class="ls-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+        <span class="ls-main">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% if post.tags.size > 0 %}<span class="ls-tags">{% for tag in post.tags %}#{{ tag }} {% endfor %}</span>{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  <p class="empty-filter muted" hidden>No posts with this tag yet.</p>
+</section>

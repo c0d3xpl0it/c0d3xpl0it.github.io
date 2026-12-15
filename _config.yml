@@ -1,83 +1,73 @@
-theme: jekyll-theme-chirpy
-lang: en
-timezone: Asia/Dubai
+# ---------------------------------------------------------------
+#  Site settings. Edit the values under "author" to update the
+#  home page, the About page and the footer.
+# ---------------------------------------------------------------
 title: c0d3xpl0it
-tagline: Notes on security, exploits and code
 description: >-
-  Personal blog of Pralhad Chaskar (c0d3xpl0it) on security research and code.
+  AI/ML security research by Pralhad Chaskar: red teaming machine learning
+  systems, from LLMs and agents to physics-informed and scientific AI.
 url: "https://c0d3xpl0it.github.io"
-github:
-  username: c0d3xpl0it
-social:
-  name: Pralhad Chaskar
-  links:
-    - https://github.com/c0d3xpl0it
-avatar: https://github.com/c0d3xpl0it.png
-toc: true
-pwa:
-  enabled: true
-  cache:
-    enabled: true
-paginate: 10
 baseurl: ""
+timezone: Asia/Dubai
+lang: en
+
+author:
+  name: Pralhad Chaskar
+  handle: c0d3xpl0it
+  role: AI/ML Security Researcher
+  tagline: Breaking and hardening machine learning systems, from LLMs and agents to physics-informed models.
+  # Your photo: upload a file named profile.jpg (or .png / .webp) to
+  # assets/img/ and it is used automatically. Until then this is shown:
+  photo: https://github.com/c0d3xpl0it.png
+  focus:
+    - Adversarial machine learning and model red teaming
+    - Security of scientific AI, PINNs and digital twins
+    - LLM and AI agent security
+    - ML supply chain and pipeline integrity
+  links:
+    - name: github
+      url: https://github.com/c0d3xpl0it
+    # - name: linkedin
+    #   url: https://www.linkedin.com/in/your-handle
+    # - name: x
+    #   url: https://x.com/your-handle
+    # - name: email
+    #   url: mailto:you@example.com
+
+# Number of posts shown on the home page
+home_posts: 5
+
+permalink: /posts/:title/
+
+markdown: kramdown
+highlighter: rouge
 kramdown:
-  footnote_backlink: "&#8617;&#xfe0e;"
+  input: GFM
   syntax_highlighter: rouge
-  syntax_highlighter_opts:
-    css_class: highlight
-    span:
-      line_numbers: false
-    block:
-      line_numbers: true
-      start_line: 1
-collections:
-  tabs:
-    output: true
-    sort_by: order
+  math_engine: mathjax
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
-      comments: true
-      toc: true
-      permalink: /posts/:title/
-  - scope:
-      path: _drafts
-    values:
-      comments: false
   - scope:
       path: ""
-      type: tabs
+      type: pages
     values:
       layout: page
-      permalink: /:title/
-sass:
-  style: compressed
-compress_html:
-  clippings: all
-  comments: all
-  endings: all
-  profile: false
-  blanklines: false
-  ignore:
-    envs: [development]
+
 exclude:
-  - "*.gem"
-  - "*.gemspec"
-  - docs
-  - tools
   - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - tools
   - LICENSE
-  - purgecss.js
-  - "*.config.js"
-  - "package*.json"
-jekyll-archives:
-  enabled: [categories, tags]
-  layouts:
-    category: category
-    tag: tag
-  permalinks:
-    tag: /tags/:name/
-    category: /categories/:name/

@@ -1,4 +1,48 @@
 ---
-layout: home
-# Index page
+layout: default
+title: Home
 ---
+<section class="hero">
+  <div class="term-window">
+    <div class="term-bar" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="term-title">{{ site.author.handle }}@lab: ~</span>
+    </div>
+    <div class="term-body">
+      <p class="cmd"><span class="ps1">$</span> whoami</p>
+      <p class="hero-name">{{ site.author.name }}</p>
+      <p class="hero-role">{{ site.author.role }}</p>
+      <p class="hero-tagline">{{ site.author.tagline }}</p>
+
+      <p class="cmd"><span class="ps1">$</span> cat focus.txt</p>
+      <ul class="focus">
+        {% for item in site.author.focus %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+
+      <p class="cmd"><span class="ps1">$</span> <span class="typed" data-text="./read --latest">./read --latest</span><span class="cursor" aria-hidden="true"></span></p>
+    </div>
+  </div>
+  <figure class="hero-art" aria-hidden="true">
+    <canvas class="gen-art" data-seed="{{ site.author.handle }}" data-variant="hero" data-mode="flow"></canvas>
+  </figure>
+</section>
+
+<section class="latest">
+  <h2 class="section-title"><span class="ps1">$</span> ls -lt ./posts | head -{{ site.home_posts }}</h2>
+  <ul class="post-list">
+    {% for post in site.posts limit: site.home_posts %}
+    <li class="post-item">
+      <a class="post-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        {% if post.image %}<img src="{{ post.image | relative_url }}" alt="" loading="lazy">{% else %}<canvas class="gen-art" data-seed="{{ post.banner_seed | default: post.title | escape }}" data-variant="thumb"></canvas>{% endif %}
+      </a>
+      <div class="post-info">
+        <p class="post-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time></p>
+        <h3 class="post-link"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        {% if post.description %}<p class="post-desc">{{ post.description }}</p>{% endif %}
+        {% if post.tags.size > 0 %}<p class="tags">{% for tag in post.tags limit: 4 %}<a class="tag" href="{{ '/posts/' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>{% endfor %}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ '/posts/' | relative_url }}">cd ./posts &rarr; all {{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}</a></p>
+</section>
