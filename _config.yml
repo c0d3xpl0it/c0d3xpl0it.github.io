@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------
 title: c0d3xpl0it
 description: >-
-  Pralhad Chaskar (c0d3xpl0it): 14+ years in offensive security, now red teaming
+  Pralhad Chaskar (c0d3xpl0it): over a decade in offensive security, now red teaming
   and securing AI/ML systems, from LLMs and RAG to AI agents.
 url: "https://c0d3xpl0it.github.io"
 baseurl: ""
@@ -15,7 +15,7 @@ author:
   name: Pralhad Chaskar
   handle: c0d3xpl0it
   role: Lead Security Architect @ ZySec AI
-  tagline: 14+ years of breaking systems. Now red teaming and securing AI, from LLMs and RAG to AI agents.
+  tagline: A decade of breaking systems. Now red teaming and securing AI, from LLMs and RAG to AI agents.
   # Your photo: upload a file named profile.jpg (or .png / .webp) to
   # assets/img/ and it is used automatically. Until then this is shown:
   photo: https://github.com/c0d3xpl0it.png
