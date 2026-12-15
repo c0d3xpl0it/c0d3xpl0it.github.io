@@ -21,11 +21,6 @@ layout: default
     <div class="prose about-body">
       {{ content }}
 
-      <h2><span class="ps1">$</span> cat focus.txt</h2>
-      <ul>
-        {% for item in site.author.focus %}<li>{{ item }}</li>{% endfor %}
-      </ul>
-
       <h2><span class="ps1">$</span> ls ./writing --latest</h2>
       <ul>
         {% for post in site.posts limit: 3 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="muted">{{ post.date | date: "%Y-%m-%d" }}</span></li>{% endfor %}
