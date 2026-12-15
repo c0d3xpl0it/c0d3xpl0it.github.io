@@ -20,7 +20,7 @@ layout: default
     {% endif %}
   </header>
 
-  <figure class="post-banner">
+  <figure class="post-banner{% if page.image %} is-illustration{% endif %}">
     {% if page.image %}
     <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
     {% else %}
