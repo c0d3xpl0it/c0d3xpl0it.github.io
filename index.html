@@ -22,9 +22,15 @@ title: Home
       <p class="cmd"><span class="ps1">$</span> <span class="typed" data-text="./read --latest">./read --latest</span><span class="cursor" aria-hidden="true"></span></p>
     </div>
   </div>
+  {% if site.author.hero_image %}
+  <figure class="hero-art is-illustration">
+    <img src="{{ site.author.hero_image | relative_url }}" alt="Watercolour illustration: a security researcher in a beanie at a workbench full of lock picks, notebooks and an old terminal, reaching up with a probe to a glowing neural network and finding one weak node lit in red" width="800" height="1200" fetchpriority="high">
+  </figure>
+  {% else %}
   <figure class="hero-art" aria-hidden="true">
     <canvas class="gen-art" data-seed="{{ site.author.handle }}" data-variant="hero" data-mode="flow"></canvas>
   </figure>
+  {% endif %}
 </section>
 
 <section class="latest">
