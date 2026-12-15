@@ -2,11 +2,11 @@
 layout: about
 title: About
 permalink: /about/
-description: "Pralhad Chaskar (c0d3xpl0it): Lead Security Architect at ZySec AI. 14+ years in offensive security, now focused on red teaming and securing AI/ML systems."
+description: "Pralhad Chaskar (c0d3xpl0it): Lead Security Architect at ZySec AI. Over a decade in offensive security, now focused on red teaming and securing AI/ML systems."
 ---
 
 I'm **Pralhad Chaskar** (**c0d3xpl0it**), Lead Security Architect at
-**ZySec AI**. I spent 14+ years breaking systems through penetration testing,
+**ZySec AI**. I spent over a decade breaking systems through penetration testing,
 red teaming and vulnerability research. Today I apply that attacker's view
 where security meets AI/ML: designing AI systems that hold up when someone
 tries to break them, and then trying to break them anyway.
