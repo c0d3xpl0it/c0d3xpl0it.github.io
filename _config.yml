@@ -19,6 +19,8 @@ author:
   # Your photo: upload a file named profile.jpg (or .png / .webp) to
   # assets/img/ and it is used automatically. Until then this is shown:
   photo: https://github.com/c0d3xpl0it.png
+  # Home page illustration (remove this line to show the generated pattern instead)
+  hero_image: /assets/img/hero.webp
   focus:
     - AI/LLM red teaming, prompt injection and guardrail bypass
     - RAG, chatbot and AI agent / tool-abuse security
