@@ -1,6 +1,11 @@
-# Physics-Informed, Not Physics-Secure: Red Teaming Scientific AI Beyond Prompt Injection
-
-*15 December 2026*
+---
+title: "Physics-Informed, Not Physics-Secure: Red Teaming Scientific AI Beyond Prompt Injection"
+date: 2026-12-15 21:00:00 +0400
+categories: [Security, AI Red Teaming]
+tags: [scientific-ai, pinn, neural-operators, digital-twins, adversarial-ml, red-teaming]
+description: "How physics-informed neural networks, neural operators and digital twins can be badly wrong while every standard check passes, and how to red team and defend them."
+math: true
+---
 
 ## In short
 
@@ -42,9 +47,9 @@ Physics constraints make a model look trustworthy, and an attacker can hide behi
 
 The modern PINN framework was set out by [Raissi, Perdikaris and Karniadakis in 2019](https://doi.org/10.1016/j.jcp.2018.10.045). A typical PINN minimises a weighted sum of four errors:
 
-```math
+$$
 L_{total} = \lambda_1 L_{PDE} + \lambda_2 L_{BC} + \lambda_3 L_{IC} + \lambda_4 L_{data}
-```
+$$
 
 The PDE term (partial differential equation, the governing physics equation) penalises any output that breaks it. The BC (boundary condition) and IC (initial condition) terms enforce the edge values and the starting state. The data term fits any measurements, and the weights (lambda) set how much each term counts. The model has no way to check whether any of these terms or weights are correct.
 
@@ -68,7 +73,8 @@ The analogy is not exact. A PINN does not follow instructions, so there is no na
 
 A scientific AI system can be attacked at every stage of its life, not only at the input. Attacks on the physics specification, training data and training setup (A1, A4, A6, A7) are planted before deployment and are the hardest to see later. Attacks through sensor feeds and live queries (A2, A3, A5, A8) target the model as it runs or as it is fitted to measurements.
 
-![Every stage from physics setup to decision is an attack point: attacks A1 to A8 mapped to physics setup, training data, training, deployed model, sensor feeds and decision](attack-surface.png)
+![Every stage from physics setup to decision is an attack point: attacks A1 to A8 mapped to physics setup, training data, training, deployed model, sensor feeds and decision](/assets/img/posts/pinn-security/attack-surface.png)
+_Attack points A1 to A8 across the scientific AI pipeline._
 
 The numbers match the attack descriptions in the next section.
 
@@ -101,7 +107,7 @@ Published research has demonstrated attacks 1 to 5 below. Attacks 6 to 8 follow 
 
 Both curves satisfy their own equation exactly, with identical starting and boundary conditions, so a physics check run with the poisoned constant passes. By time 5 the poisoned model reports a rod more than 30 times hotter than reality. These are exact analytical values, not PINN outputs; a PINN trained on either constant learns the matching curve.
 
-**Run it yourself.** The script below trains the same small PINN twice, once with the true diffusivity and once with the poisoned value, then scores both against the true physics. It needs only PyTorch and runs in about a minute on a laptop CPU.
+**Run it yourself.** The script below trains the same small PINN twice, once with the true diffusivity and once with the poisoned value, then scores both against the true physics. It needs only PyTorch and runs in about a minute on a laptop CPU. You can also [download the script](/assets/img/posts/pinn-security/pinn_poison_poc.py).
 
 ```python
 # Physics parameter poisoning: a minimal, self-contained PINN demo.
@@ -283,9 +289,9 @@ A larger error alone is not a finding, because PINNs have ordinary approximation
 2. **The existing checks accept it.** The validation loss stays within the acceptance threshold tau.
 3. **A realistic attacker caused it.** The change is possible within the stated threat model and is what produced the failure.
 
-```math
+$$
 E = \frac{\lVert u_{attack} - u_{true} \rVert_2}{\lVert u_{true} \rVert_2} > \varepsilon, \qquad L_{validation} \le \tau
-```
+$$
 
 | Actual error | Validation result | Meaning |
 | --- | --- | --- |
