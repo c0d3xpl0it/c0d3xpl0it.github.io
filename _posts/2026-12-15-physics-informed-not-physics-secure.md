@@ -5,6 +5,8 @@ categories: [Security, AI Red Teaming]
 tags: [scientific-ai, pinn, neural-operators, digital-twins, adversarial-ml, red-teaming]
 description: "How physics-informed neural networks, neural operators and digital twins can be badly wrong while every standard check passes, and how to red team and defend them."
 math: true
+image: /assets/img/posts/pinn-security/banner.svg
+image_alt: "Watercolour-style illustration: a glowing digital twin under a glass bell jar, one sensor wire tapped by a red thread, and a notebook where the diffusivity alpha has been changed from 0.10 to 0.03"
 ---
 
 ## In short
