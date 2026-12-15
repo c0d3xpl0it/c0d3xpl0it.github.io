@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<article class="about">
+  <h1 class="page-title"><span class="ps1">$</span> cat about.md</h1>
+
+  <div class="about-grid">
+    <aside class="about-card">
+      <div class="photo-frame">
+        {% capture photo %}{% include photo-url.html %}{% endcapture %}<img class="about-photo" src="{{ photo | strip }}" alt="Photo of {{ site.author.name }}" width="320" height="320">
+      </div>
+      <p class="about-name">{{ site.author.name }}</p>
+      <p class="muted">@{{ site.author.handle }}</p>
+      <p class="about-role">{{ site.author.role }}</p>
+      <ul class="about-links">
+        {% for link in site.author.links %}<li><a href="{{ link.url }}" rel="me noopener">./{{ link.name }}</a></li>{% endfor %}
+        <li><a href="{{ '/feed.xml' | relative_url }}">./rss</a></li>
+      </ul>
+    </aside>
+
+    <div class="prose about-body">
+      {{ content }}
+
+      <h2><span class="ps1">$</span> cat focus.txt</h2>
+      <ul>
+        {% for item in site.author.focus %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+
+      <h2><span class="ps1">$</span> ls ./writing --latest</h2>
+      <ul>
+        {% for post in site.posts limit: 3 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="muted">{{ post.date | date: "%Y-%m-%d" }}</span></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</article>

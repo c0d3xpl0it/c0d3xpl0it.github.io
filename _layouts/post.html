@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 220 | at_least: 1 %}
+<article class="post">
+  <p class="crumbs"><a href="{{ '/posts/' | relative_url }}">&larr; cd ../posts</a></p>
+
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      <span class="sep">//</span> {{ minutes }} min read
+      <span class="sep">//</span> {{ site.author.name }}
+    </p>
+    {% if page.tags.size > 0 %}
+    <p class="tags">
+      {% for tag in page.tags %}<a class="tag" href="{{ '/posts/' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>{% endfor %}
+    </p>
+    {% endif %}
+  </header>
+
+  <figure class="post-banner">
+    {% if page.image %}
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+    {% else %}
+    <canvas class="gen-art" data-seed="{{ page.banner_seed | default: page.title | escape }}" role="img" aria-label="Abstract generated banner for this post"></canvas>
+    {% endif %}
+  </figure>
+
+  {% if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
+
+  <details class="toc" hidden>
+    <summary><span class="ps1">$</span> cat contents.txt</summary>
+    <ol class="toc-list"></ol>
+  </details>
+
+  <div class="prose post-body">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <hr>
+    <div class="author-box">
+      {% capture photo %}{% include photo-url.html %}{% endcapture %}<img class="author-photo" src="{{ photo | strip }}" alt="{{ site.author.name }}" width="56" height="56" loading="lazy">
+      <div>
+        <p class="author-name">{{ site.author.name }} <span class="muted">@{{ site.author.handle }}</span></p>
+        <p class="muted">{{ site.author.tagline }}</p>
+      </div>
+    </div>
+    <nav class="post-nav" aria-label="More posts">
+      {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span class="muted">&larr; older</span><br>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span class="muted">newer &rarr;</span><br>{{ page.next.title }}</a>{% endif %}
+    </nav>
+  </footer>
+</article>
