@@ -18,7 +18,7 @@ tries to break them, and then trying to break them anyway.
 
 <h2><span class="ps1">$</span> cat now.txt</h2>
 
-At ZySec AI I lead security architecture for enterprise AI deployments:
+At ZySec AI, I lead security architecture for enterprise AI deployments:
 
 - Threat modelling for LLM and agentic workflows
 - Trust boundaries and tenant isolation
