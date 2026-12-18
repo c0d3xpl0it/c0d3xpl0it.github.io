@@ -935,5 +935,4 @@ The pentester's role is to connect the experiment to an attacker model, opportun
 - [NIST AI 100-2 E2025: Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)
 - [MITRE ATLAS](https://atlas.mitre.org/). Use current technique identifiers when mapping confirmed findings rather than assuming exact matches.
 - [OWASP Machine Learning Security Top 10](https://owasp.org/www-project-machine-learning-security-top-10/)
-- Official project documentation is linked in each of the six tool sections. Verify package versions, estimator compatibility and security requirements before running against an approved target.
 
