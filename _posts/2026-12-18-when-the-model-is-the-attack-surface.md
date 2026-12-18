@@ -207,7 +207,7 @@ Check that the clean model is sufficiently accurate before testing. If not, revi
 
 ### What ART does
 
-**Adversarial Robustness Toolbox** supports a broad range of evasion, poisoning, extraction and inference methods. Its estimator abstraction lets the tester wrap compatible ML frameworks and, for certain attacks, a black-box prediction function.
+**Adversarial Robustness Toolbox** ([GitHub](https://github.com/Trusted-AI/adversarial-robustness-toolbox)) supports a broad range of evasion, poisoning, extraction and inference methods. Its estimator abstraction lets the tester wrap compatible ML frameworks and, for certain attacks, a black-box prediction function.
 
 Use ART when the customer asks for more than robustness testing: model confidentiality, training-data privacy and pipeline integrity, along with evasion. ART is not a single-click scanner: each attack has model and data requirements.
 
@@ -366,7 +366,7 @@ The lab does not cover these modules. Check the official documentation for the c
 
 ### What Foolbox does
 
-While ART provides broader coverage, Foolbox is especially convenient for comparing adversarial robustness under several perturbation budgets. It supports differentiable PyTorch, TensorFlow and JAX models and multiple attack families. In practice, use gradient-based methods for white-box and compatible decision-based methods for black-box experiments.
+While ART provides broader coverage, Foolbox ([GitHub](https://github.com/bethgelab/foolbox)) is especially convenient for comparing adversarial robustness under several perturbation budgets. It supports differentiable PyTorch, TensorFlow and JAX models and multiple attack families. In practice, use gradient-based methods for white-box and compatible decision-based methods for black-box experiments.
 
 **In an assessment:** the same attack can evaluate multiple epsilon values, producing a comparable robustness curve rather than a single failure.
 
@@ -463,7 +463,7 @@ Plot epsilon on the horizontal axis and robust accuracy on the vertical axis. Re
 
 ### What CleverHans does
 
-CleverHans is useful for reproducing classic adversarial-example baselines with compact attack functions. It is particularly helpful for comparing single-step and iterative attack results. It is not a substitute for broader attack coverage; check compatibility before relying on it.
+CleverHans ([GitHub](https://github.com/cleverhans-lab/cleverhans)) is useful for reproducing classic adversarial-example baselines with compact attack functions. It is particularly helpful for comparing single-step and iterative attack results. It is not a substitute for broader attack coverage; check compatibility before relying on it.
 
 **In an assessment:** its compact implementations make established baselines easy to inspect, reproduce and compare. A real assessment still needs attacks chosen for the actual threat model.
 
@@ -540,7 +540,7 @@ A vendor's claim is narrower than a guarantee. If a stronger iterative evaluatio
 
 ### What TextAttack does
 
-TextAttack packages NLP experiments into recipes with a goal, transformations, constraints and search strategy. It is most useful when the assessment concerns classification decisions rather than an LLM's open-ended conversational output.
+TextAttack ([GitHub](https://github.com/QData/TextAttack)) packages NLP experiments into recipes with a goal, transformations, constraints and search strategy. It is most useful when the assessment concerns classification decisions rather than an LLM's open-ended conversational output.
 
 **In an assessment:** its recipe abstraction combines an attack objective, text transformations, constraints and a search strategy.
 
@@ -626,7 +626,7 @@ In a customer system the same methodology can support authorised robustness test
 
 ### What AugLy does
 
-Not every adversary needs to calculate gradients. Many ML systems must process content after routine alterations such as resizing, re-encoding, blur, changes in typography or audio transformations. AugLy offers repeatable augmentations across image, text, audio and video.
+Not every adversary needs to calculate gradients. Many ML systems must process content after routine alterations such as resizing, re-encoding, blur, changes in typography or audio transformations. AugLy ([GitHub](https://github.com/facebookresearch/AugLy)) offers repeatable augmentations across image, text, audio and video.
 
 Unlike Foolbox, an AugLy augmentation does not necessarily optimise against a model. A failure is often best described as an empirically demonstrated transformation-robustness weakness.
 
@@ -712,7 +712,7 @@ A visual transformation should represent real operating conditions. A catastroph
 
 ### What Captum does
 
-Captum is primarily an interpretability library for PyTorch (with some robustness capabilities). It does not automatically prove a vulnerability; it helps develop and validate a hypothesis about the model's reliance on input features.
+Captum ([GitHub](https://github.com/meta-pytorch/captum)) is primarily an interpretability library for PyTorch (with some robustness capabilities). It does not automatically prove a vulnerability; it helps develop and validate a hypothesis about the model's reliance on input features.
 
 For a pentester, finding a weak shortcut can be more informative than generating a hundred examples of wrong predictions. But attribution is not causal proof. Validate hypotheses with controlled interventions and repeated samples.
 
@@ -934,4 +934,13 @@ The pentester's role is to connect the experiment to an attacker model, opportun
 - [NIST AI 100-2 E2025: Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)
 - [MITRE ATLAS](https://atlas.mitre.org/). Use current technique identifiers when mapping confirmed findings rather than assuming exact matches.
 - [OWASP Machine Learning Security Top 10](https://owasp.org/www-project-machine-learning-security-top-10/)
+
+**The six tools**
+
+- [ART: Adversarial Robustness Toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
+- [Foolbox](https://github.com/bethgelab/foolbox)
+- [CleverHans](https://github.com/cleverhans-lab/cleverhans)
+- [TextAttack](https://github.com/QData/TextAttack)
+- [AugLy](https://github.com/facebookresearch/AugLy)
+- [Captum](https://github.com/meta-pytorch/captum)
 
