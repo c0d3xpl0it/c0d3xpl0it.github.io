@@ -322,3 +322,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .
 .prose blockquote > :last-child { margin-bottom: 0; }
 .prose blockquote ul { margin: .5rem 0 0; }
 .prose blockquote li { margin: .35rem 0; }
+
+/* in-post illustrations: add {: .illustration} after the image in markdown */
+.prose img.illustration { display: block; width: 75%; margin: 0 auto; }
+.prose p:has(> img.illustration) + p:has(> em:only-child) { width: 75%; margin-left: auto; margin-right: auto; font-size: .9em; color: var(--secondary-color); }
+@media (max-width: 640px) {
+  .prose img.illustration { width: 100%; }
+  .prose p:has(> img.illustration) + p:has(> em:only-child) { width: auto; }
+}
