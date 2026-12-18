@@ -20,6 +20,7 @@ layout: default
     {% endif %}
   </header>
 
+  {% unless page.hide_banner %}
   <figure class="post-banner{% if page.image %} is-illustration{% endif %}">
     {% if page.image %}
     <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
@@ -27,6 +28,7 @@ layout: default
     <canvas class="gen-art" data-seed="{{ page.banner_seed | default: page.title | escape }}" role="img" aria-label="Abstract generated banner for this post"></canvas>
     {% endif %}
   </figure>
+  {% endunless %}
 
   {% if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
 
