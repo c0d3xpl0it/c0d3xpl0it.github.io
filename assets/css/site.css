@@ -314,3 +314,11 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .
 @media (prefers-reduced-motion: reduce) {
   .cursor, .terminal-prompt::after { animation: none; }
 }
+
+/* blockquote as a callout box (replaces terminal.css ">" gutter) */
+.prose blockquote { border: 1px solid var(--secondary-color); border-left: 3px solid var(--primary-color); padding: 1rem 1.25rem; margin: 1.75rem 0; color: var(--font-color); }
+.prose blockquote::after { content: none; display: none; }
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote ul { margin: .5rem 0 0; }
+.prose blockquote li { margin: .35rem 0; }
