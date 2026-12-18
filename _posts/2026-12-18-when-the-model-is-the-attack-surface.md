@@ -201,7 +201,7 @@ Check that the clean model is sufficiently accurate before testing. If not, revi
 
 ## Tool 1 - ART: the general-purpose adversarial ML assessment toolbox
 
-![A researcher assesses a bank risk-scoring decision engine with two application forms and differing model outcomes.]({{ '/assets/images/aml-attack-surface/art.jpg' | relative_url }})
+![A researcher assesses a bank risk-scoring decision engine with two application forms and differing model outcomes.]({{ '/assets/images/aml-attack-surface/art.jpg' | relative_url }}){: .illustration}
 
 *Figure 1. A risk-scoring model is part of the attack surface. A change in a decision or the exposure of prediction information may matter even when the API itself is correctly secured.*
 
@@ -360,7 +360,7 @@ The lab does not cover these modules. Check the official documentation for the c
 
 ## Tool 2 - Foolbox: measure the robustness curve
 
-![Two nearly identical documents enter a vision classifier and receive different classifications.]({{ '/assets/images/aml-attack-surface/foolbox.jpg' | relative_url }})
+![Two nearly identical documents enter a vision classifier and receive different classifications.]({{ '/assets/images/aml-attack-surface/foolbox.jpg' | relative_url }}){: .illustration}
 
 *Figure 2. Vision robustness is about whether appropriately bounded changes to content affect the same underlying decision.*
 
@@ -457,7 +457,7 @@ Plot epsilon on the horizontal axis and robust accuracy on the vertical axis. Re
 
 ## Tool 3 - CleverHans: establish standard attack baselines
 
-![A researcher tests a protective glass enclosure around a neural network using independent test instruments.]({{ '/assets/images/aml-attack-surface/cleverhans.jpg' | relative_url }})
+![A researcher tests a protective glass enclosure around a neural network using independent test instruments.]({{ '/assets/images/aml-attack-surface/cleverhans.jpg' | relative_url }}){: .illustration}
 
 *Figure 3. Testing the claimed protection, rather than assuming that a robust-looking result proves the model safe.*
 
@@ -534,7 +534,7 @@ A vendor's claim is narrower than a guarantee. If a stronger iterative evaluatio
 
 ## Tool 4 - TextAttack: evaluate semantic robustness of NLP classifiers
 
-![Two similar pieces of text with small edits pass through a language classification engine and receive different outputs.]({{ '/assets/images/aml-attack-surface/textattack.jpg' | relative_url }})
+![Two similar pieces of text with small edits pass through a language classification engine and receive different outputs.]({{ '/assets/images/aml-attack-surface/textattack.jpg' | relative_url }}){: .illustration}
 
 *Figure 4. A text classifier can react differently to input variation even when a human judges that the intended meaning remains the same.*
 
@@ -620,7 +620,7 @@ In a customer system the same methodology can support authorised robustness test
 
 ## Tool 5 - AugLy: assess ordinary real-world transformations
 
-![The same benign photograph appears in original, resized, compressed and blurred forms as it passes through a content-processing machine.]({{ '/assets/images/aml-attack-surface/augly.jpg' | relative_url }})
+![The same benign photograph appears in original, resized, compressed and blurred forms as it passes through a content-processing machine.]({{ '/assets/images/aml-attack-surface/augly.jpg' | relative_url }}){: .illustration}
 
 *Figure 5. A deployed model usually sees processed content rather than pristine inputs. Normal content transformations form an important robustness test surface.*
 
@@ -706,7 +706,7 @@ A visual transformation should represent real operating conditions. A catastroph
 
 ## Tool 6 - Captum: investigate why the model made that decision
 
-![A visual attribution analysis highlights a small irrelevant corner marker instead of the dog in an image, with paired images for validation.]({{ '/assets/images/aml-attack-surface/captum.jpg' | relative_url }})
+![A visual attribution analysis highlights a small irrelevant corner marker instead of the dog in an image, with paired images for validation.]({{ '/assets/images/aml-attack-surface/captum.jpg' | relative_url }}){: .illustration}
 
 *Figure 6. A suspicious attribution can direct investigation toward a shortcut. A controlled intervention, rather than the heatmap alone, is needed to validate the hypothesis.*
 
