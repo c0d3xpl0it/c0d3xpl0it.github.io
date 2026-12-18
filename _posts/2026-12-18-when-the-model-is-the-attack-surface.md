@@ -23,7 +23,7 @@ Traditional pentesting can tell us whether the inference API has broken authenti
 - Can manipulation of training data affect the model after deployment?
 - Does the model rely on features that have little to do with its intended task?
 
-This is where adversarial machine learning (AML) becomes part of a security assessment. Think of the following six tools as model-level testing instruments, not vulnerability scanners.
+This is where **adversarial machine learning (AML)** becomes part of a security assessment. Think of the following six tools as model-level testing instruments, not vulnerability scanners.
 
 This guide focuses exclusively on **ART, Foolbox, CleverHans, TextAttack, AugLy and Captum**. Each of the six chapters follows one engagement. It explains what the tool does, sets out the customer's problem and threat model, walks through a reproducible lab, and shows how to turn the result into a defensible finding.
 
