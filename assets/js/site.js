@@ -221,6 +221,7 @@
       wrap.className = "table-wrap";
       tb.parentNode.insertBefore(wrap, tb);
       wrap.appendChild(tb);
+      if (tb.rows[0] && tb.rows[0].cells.length >= 6) tb.classList.add("is-wide");
     }
 
     var blocks = body.querySelectorAll("div.highlighter-rouge");
