@@ -3,7 +3,7 @@ layout: post
 title: "Accurate, Not Safe: Red Teaming Neural Operators"
 date: 2026-12-18
 author: Pralhad Chaskar
-description: "How attackers can steer the fast AI models behind weather forecasts and digital twins to wrong decisions while their accuracy still looks fine."
+description: "How attackers can push the neural operators behind weather forecasts and digital twins into wrong decisions, while their accuracy still looks fine."
 tags: [neural-operators, sciml, scientific-ai, adversarial-ml, red-teaming, digital-twins]
 image: /assets/img/posts/neural-operator-security/banner.webp
 image_alt: "Watercolour illustration: a calm sunlit harbour model under a glass dome while a huge storm wave hits the real coast outside, a brass alarm bell tied silent with a red thread, and a gauge reading normal"
