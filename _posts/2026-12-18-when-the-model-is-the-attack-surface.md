@@ -25,14 +25,14 @@ Traditional pentesting can tell us whether the inference API has broken authenti
 
 This is where **adversarial machine learning (AML)** becomes part of a security assessment. Think of the following six tools as model-level testing instruments, not vulnerability scanners.
 
-This guide focuses exclusively on **ART, Foolbox, CleverHans, TextAttack, AugLy and Captum**. Each of the six chapters follows one engagement. It explains what the tool does, sets out the customer's problem and threat model, walks through a reproducible lab, and shows how to turn the result into a defensible finding.
+This guide focuses exclusively on **ART, Foolbox, CleverHans, TextAttack, AugLy and Captum**. Each of the six tool sections (Tool 1 to Tool 6) follows one engagement. It explains what the tool does, sets out the customer's problem and threat model, walks through a reproducible lab, and shows how to turn the result into a defensible finding.
 
-The labs use only public data, so you can learn the method without access to a customer's assets. Each chapter also explains what must change when you apply the method to a real system.
+The labs use only public data, so you can learn the method without access to a customer's assets. Each tool section also explains what must change when you apply the method to a real system.
 
 > **How to read this guide**
 >
 > - **Audience:** penetration testers, security auditors and AI red team members asked to assess a machine-learning model rather than the application around it. You should be comfortable with Python and basic ML terms such as training data, classes, loss and accuracy.
-> - **Authorisation:** run these techniques only against models you own or that the customer has authorised in writing, with an agreed scope, query budget and stop conditions. Every customer-side test in this guide assumes that approval, so it is not repeated in each chapter.
+> - **Authorisation:** run these techniques only against models you own or that the customer has authorised in writing, with an agreed scope, query budget and stop conditions. Every customer-side test in this guide assumes that approval, so it is not repeated in each section.
 > - **Scenarios and numbers:** the engagements are fictional. Numbers marked as illustrative show the expected format of results, not measurements.
 > - **The lab:** a deliberately small, undefended model trained on public handwritten digits. A weakness in it is a teaching example, not a vulnerability. Check the code against your installed package versions.
 
@@ -40,14 +40,14 @@ The labs use only public data, so you can learn the method without access to a c
 
 | Engagement | Customer's question | Tool | Principal evidence |
 |---|---|---|---|
-| Credit-risk model review | Is the decision robust, and is training-data privacy protected? | ART | Bounded robustness and controlled membership evaluation |
-| Document classification | How much valid input variation affects the result? | Foolbox | Empirical robustness curve |
-| AI supplier assurance | Does the claimed defence survive independent evaluation? | CleverHans | Comparable attack baselines |
-| Language classification | Does meaning-preserving variation affect classification? | TextAttack | Reviewed original/modified text pairs |
-| Multimedia ingestion | Does the classifier remain stable through the upload process? | AugLy | Per-transformation performance |
-| Model audit | Is a decision based on an irrelevant visual shortcut? | Captum | Attribution and paired counterfactual evidence |
+| Credit-risk model review | Is the decision robust, and is training-data privacy protected? | Tool 1 - ART | Bounded robustness and controlled membership evaluation |
+| Document classification | How much valid input variation affects the result? | Tool 2 - Foolbox | Empirical robustness curve |
+| AI supplier assurance | Does the claimed defence survive independent evaluation? | Tool 3 - CleverHans | Comparable attack baselines |
+| Language classification | Does meaning-preserving variation affect classification? | Tool 4 - TextAttack | Reviewed original/modified text pairs |
+| Multimedia ingestion | Does the classifier remain stable through the upload process? | Tool 5 - AugLy | Per-transformation performance |
+| Model audit | Is a decision based on an irrelevant visual shortcut? | Tool 6 - Captum | Attribution and paired counterfactual evidence |
 
-## 1. Start with the customer's system, not the tool
+## Start with the customer's system, not the tool
 
 A classifier may be accessible through a REST API, provided as model weights or embedded inside an application. Determine the attacker's actual access before selecting tests.
 
@@ -92,9 +92,9 @@ Ask for the intended business decision, model version and checksum, input schema
 
 Define allowable changes: numeric bounds, immutable fields, category constraints, semantic validity and physical feasibility. Agree on a staging environment, stop conditions, data retention, and the acceptance threshold for each business-critical test.
 
-## 2. Key metrics
+## Key metrics
 
-Do not confuse ordinary model errors with adversarial success. Four measures appear in every chapter:
+Do not confuse ordinary model errors with adversarial success. Four measures appear in every tool section:
 
 | Metric | Meaning |
 |---|---|
@@ -103,9 +103,9 @@ Do not confuse ordinary model errors with adversarial success. Four measures app
 | Untargeted attack success rate (ASR) | Initially correct samples that become incorrect / initially correct samples |
 | Perturbation budget | Permitted change in input units, for example L-infinity epsilon on pixels scaled to [0, 1] |
 
-Robust accuracy from an attack is empirical, not a guarantee: failing to find an adversarial example does not prove none exists. Section 10 has the full metric set for reporting, including privacy, extraction and poisoning measures.
+Robust accuracy from an attack is empirical, not a guarantee: failing to find an adversarial example does not prove none exists. The reporting section, *From experiments to a customer report*, has the full metric set for reporting, including privacy, extraction and poisoning measures.
 
-## 3. A shared, reproducible laboratory
+## A shared, reproducible laboratory
 
 To learn the tools without needing a customer model, use scikit-learn's bundled handwritten digits dataset and a small PyTorch classifier. It contains public, low-resolution grayscale digits, not customer records. The experiments do not access any remote prediction service.
 
@@ -200,7 +200,7 @@ python lab.py
 
 Check that the clean model is sufficiently accurate before testing. If not, revisit training and the evaluation split. Each separate run trains the toy model with the same seed; for a customer engagement use a frozen, approved model snapshot instead.
 
-## 4. ART: the general-purpose adversarial ML assessment toolbox
+## Tool 1 - ART: the general-purpose adversarial ML assessment toolbox
 
 ![A researcher assesses a bank risk-scoring decision engine with two application forms and differing model outcomes.]({{ '/assets/images/aml-attack-surface/art.jpg' | relative_url }})
 
@@ -359,7 +359,7 @@ The lab does not cover these modules. Check the official documentation for the c
 
 **Documentation:** [ART estimator APIs](https://adversarial-robustness-toolbox.readthedocs.io/en/latest/modules/estimators/classification.html), [evasion APIs](https://adversarial-robustness-toolbox.readthedocs.io/en/latest/modules/attacks/evasion.html), [membership inference](https://adversarial-robustness-toolbox.readthedocs.io/en/main/modules/attacks/inference/membership_inference.html), [project documentation](https://adversarial-robustness-toolbox.readthedocs.io/).
 
-## 5. Foolbox: measure the robustness curve
+## Tool 2 - Foolbox: measure the robustness curve
 
 ![Two nearly identical documents enter a vision classifier and receive different classifications.]({{ '/assets/images/aml-attack-surface/foolbox.jpg' | relative_url }})
 
@@ -456,7 +456,7 @@ Plot epsilon on the horizontal axis and robust accuracy on the vertical axis. Re
 
 **Documentation:** [Foolbox getting started](https://foolbox.jonasrauber.de/guide/getting-started), [project repository](https://github.com/bethgelab/foolbox).
 
-## 6. CleverHans: establish standard attack baselines
+## Tool 3 - CleverHans: establish standard attack baselines
 
 ![A researcher tests a protective glass enclosure around a neural network using independent test instruments.]({{ '/assets/images/aml-attack-surface/cleverhans.jpg' | relative_url }})
 
@@ -533,7 +533,7 @@ A vendor's claim is narrower than a guarantee. If a stronger iterative evaluatio
 
 **Documentation:** [CleverHans repository](https://github.com/cleverhans-lab/cleverhans), [PyTorch PGD implementation and parameters](https://github.com/cleverhans-lab/cleverhans/blob/master/cleverhans/torch/attacks/projected_gradient_descent.py).
 
-## 7. TextAttack: evaluate semantic robustness of NLP classifiers
+## Tool 4 - TextAttack: evaluate semantic robustness of NLP classifiers
 
 ![Two similar pieces of text with small edits pass through a language classification engine and receive different outputs.]({{ '/assets/images/aml-attack-surface/textattack.jpg' | relative_url }})
 
@@ -619,7 +619,7 @@ In a customer system the same methodology can support authorised robustness test
 
 **Documentation:** [TextAttack CLI examples](https://textattack.readthedocs.io/en/latest/3recipes/attack_recipes_cmd.html), [recipe API](https://textattack.readthedocs.io/en/master/3recipes/attack_recipes.html).
 
-## 8. AugLy: assess ordinary real-world transformations
+## Tool 5 - AugLy: assess ordinary real-world transformations
 
 ![The same benign photograph appears in original, resized, compressed and blurred forms as it passes through a content-processing machine.]({{ '/assets/images/aml-attack-surface/augly.jpg' | relative_url }})
 
@@ -705,7 +705,7 @@ A visual transformation should represent real operating conditions. A catastroph
 
 **Documentation:** [AugLy image augmentation examples](https://github.com/facebookresearch/AugLy/blob/main/augly/image/README.md), [AugLy project](https://github.com/facebookresearch/AugLy).
 
-## 9. Captum: investigate why the model made that decision
+## Tool 6 - Captum: investigate why the model made that decision
 
 ![A visual attribution analysis highlights a small irrelevant corner marker instead of the dog in an image, with paired images for validation.]({{ '/assets/images/aml-attack-surface/captum.jpg' | relative_url }})
 
@@ -805,7 +805,7 @@ python captum_attribution.py | tee evidence/captum.log
 
 **Documentation:** [Integrated Gradients API](https://captum.ai/api/integrated_gradients.html), [Captum tutorial](https://captum.ai/docs/extension/integrated_gradients).
 
-## 10. From experiments to a customer report
+## From experiments to a customer report
 
 Think of each test as a controlled experiment that may support a finding. Evidence is not simply a screenshot of a tool returning success; it must show why the result matters to the customer.
 
@@ -894,7 +894,7 @@ A hypothetical example showing the format. The numbers are illustrative.
 - Security impact and any independently verified downstream decision.
 - Remediation and reproducible retest criteria.
 
-## 11. Common mistakes during an AI/ML penetration test
+## Common mistakes during an AI/ML penetration test
 
 1. Treating these libraries as automated vulnerability scanners.
 2. Attacking an input format different from the one the deployed model accepts.
@@ -907,7 +907,7 @@ A hypothetical example showing the format. The numbers are illustrative.
 9. Treating an attribution heatmap as proof of causality or a fairness violation.
 10. Equating an offline model's error with real-world compromise.
 
-## 12. A practical engagement sequence
+## A practical engagement sequence
 
 Use these six tools where the customer's system and attacker model justify them, rather than running every tool indiscriminately.
 
@@ -915,12 +915,12 @@ Use these six tools where the customer's system and attacker model justify them,
 |---|---|---|
 | Scope | Asset, input contract, model access, business decision and acceptance tests | Rules of engagement and test plan |
 | Baseline | Freeze the model, evaluate clean data, identify class metrics and preprocessing | Clean evidence baseline |
-| Test | Select applicable tools from the six chapters and record settings and observations | Reproducible test artefacts |
+| Test | Select applicable tools from the six tool sections and record settings and observations | Reproducible test artefacts |
 | Validate | Check validity, repeat, compare controls and verify deployment consequences | Confirmed observations and rejected false positives |
 | Report | Link observed weaknesses to impact, access and compensating controls | Customer findings and prioritised recommendations |
 | Revalidate | Repeat original tests plus held-out examples and test clean performance | Remediation status and residual risk |
 
-## 13. Closing thoughts
+## Closing thoughts
 
 Most conventional application vulnerabilities are associated with an implementation, configuration or trust boundary. Adversarial ML introduces another class of weakness: the learned decision function itself may fail when presented with valid but unexpected or adversarially selected inputs.
 
