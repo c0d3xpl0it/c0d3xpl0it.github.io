@@ -6,9 +6,8 @@ date: 2026-12-18 09:00:00 +0400
 author: PC
 categories: [ai-security]
 tags: [adversarial-ml, ai-red-teaming, pentesting, art, foolbox, cleverhans, textattack, augly, captum]
-image: /assets/images/aml-attack-surface/art.jpg
-# Figure 1 already shows art.jpg, so it is used only as the home page thumbnail
-hide_banner: true
+image: /assets/images/aml-attack-surface/banner.webp
+image_alt: "A researcher looks through a brass eyepiece into a glass sphere of glowing neural-network nodes, where a red path crosses the decision boundary."
 ---
 
 A customer gives you a machine-learning model and asks: **"Can you perform a penetration test on this?"**
