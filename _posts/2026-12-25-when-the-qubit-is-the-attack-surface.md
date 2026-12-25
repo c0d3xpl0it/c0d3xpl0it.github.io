@@ -5,6 +5,8 @@ categories: [Security, AI Red Teaming]
 tags: [quantum-ml, adversarial-ml, red-teaming, pentesting, qiskit, pennylane, quantum-security]
 description: "How quantum machine learning models can be attacked through their inputs, training data, circuits, compilers and hardware, and how to red team and defend them. Includes labs that need no quantum computer."
 math: true
+image: /assets/img/posts/qml-security/banner.webp
+image_alt: "Two near-identical cat photos pass through a golden quantum computer; a hidden red perturbation on the second tips its qubit, and the model answers dog instead of cat."
 ---
 
 ## In short
