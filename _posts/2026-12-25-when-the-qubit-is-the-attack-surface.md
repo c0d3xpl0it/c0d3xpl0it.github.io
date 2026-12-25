@@ -1,5 +1,5 @@
 ---
-title: "When the Qubit Is the Attack Surface: Red Teaming Quantum Machine Learning"
+title: "When the Qubit Is the Attack Surface: A Primer on Red Teaming Quantum Machine Learning"
 date: 2026-12-25 21:00:00 +0400
 categories: [Security, AI Red Teaming]
 tags: [quantum-ml, adversarial-ml, red-teaming, pentesting, qiskit, pennylane, quantum-security]
