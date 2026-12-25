@@ -14,7 +14,7 @@ math: true
 - This post covers eight attack classes (seven from published research, one demonstrated in our lab), a red teaming playbook with threat models and a test for a real finding, layered defences, and small labs you can run on a laptop.
 - Never call a wrong answer an attack until you have measured what the same circuit does with no attacker present. In quantum ML, noise and manipulation can look identical.
 
-## Why quantum ML needs its own red teaming
+## Why Quantum ML needs its own red teaming
 
 Suppose a customer asks you to assess a classifier behind an API. You send numbers and get a label back. Nothing looks unusual, except that part of the model is a quantum circuit running on someone else's hardware.
 
@@ -22,7 +22,7 @@ Your existing skills cover much of this. Authentication, cloud configuration, AP
 
 Three things are new. The model is rewritten by a compiler before it runs. The hardware is noisy, and a provider usually operates it. And the same input can return different answers with nobody attacking it. This post explains, for security professionals new to the field, what these systems are, how they can be attacked and how to defend them. No physics background is assumed.
 
-## A primer for newcomers: what quantum ML is
+## A primer for newcomers: what Quantum ML is
 
 Three topics are often confused. Post-quantum cryptography protects data against future quantum computers. Quantum ML for security uses quantum models to detect threats. This post is about a third topic: the security of the quantum models themselves.
 
@@ -43,7 +43,7 @@ Six terms will appear throughout this post:
 - **Compilation.** Rewriting the circuit into the gates that a specific device supports. The result can look nothing like the original.
 - **Backend.** The simulator or quantum processor that runs the compiled circuit.
 
-### How a quantum classifier makes a decision
+### How a Quantum classifier makes a decision
 
 The smallest useful example has one qubit. The input x is applied as a rotation, followed by a second rotation by a trained angle theta. The probability of measuring 1 is:
 
@@ -55,7 +55,7 @@ The model runs the circuit many times, counts how often it measured 1, and retur
 
 Every step in that sentence can be attacked: the input, the trained angle, the circuit that runs, the number of runs, the measurement and the threshold. The labs in this post use this model because you can check every answer by hand.
 
-## From classical models to quantum models
+## From classical models to Quantum models
 
 Red teaming a quantum classifier asks the same question as red teaming a classical one: can someone make it give the wrong answer, or give away something it should not? The mechanics are different.
 
@@ -373,7 +373,7 @@ Not every result points towards weakness. Theory shows that some quantum classif
 
 The mapping is ours. These are general techniques, so they do not describe the quantum-specific steps. For those, use the [quantum ML kill chain](https://arxiv.org/abs/2507.08623) by Debus et al. (2025). It takes ATLAS as its model and adds physical-level threats such as crosstalk and side channels.
 
-## A red teaming playbook for quantum ML
+## A red teaming playbook for Quantum ML
 
 An engagement on a quantum ML system follows the same discipline as any other assessment, with one addition: measure normal behaviour before you attack anything.
 
@@ -438,7 +438,7 @@ We did not find a single mature tool that covers a whole quantum ML assessment. 
 
 For the four research tools, we looked at the repositories and their documentation but did not run them. Treat them as untrusted code. QuGAP ships pickled model files, and loading a pickle can execute code, so use an isolated machine with no customer data.
 
-## How to secure quantum ML
+## How to secure Quantum ML
 
 No single control stops all eight attacks. The defences below are layered, and the table maps each one to the attack it addresses.
 
