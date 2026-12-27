@@ -12,5 +12,8 @@
     {% include footer.html %}
   </div>
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {% if jekyll.environment == 'production' %}
+  <script data-goatcounter="https://c0d3xpl0it.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
 </body>
 </html>
